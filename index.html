@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Fast, simple Facebook video downloader. Download public Facebook videos in HD quality with one click.">
+    <meta name="theme-color" content="#000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FB Download">
+    
+    <!-- SEO Meta Tags -->
+    <meta name="keywords" content="facebook video downloader, video download, fb downloader, download videos">
+    <meta name="author" content="FB Video Downloader">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Facebook Video Downloader - Fast & Simple">
+    <meta property="og:description" content="Download Facebook videos instantly. No ads, no registration required.">
+    <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%23000' width='1200' height='630'/%3E%3Ctext x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='96' font-weight='bold' fill='%23fff' font-family='system-ui'%3EFB Download%3C/text%3E%3C/svg%3E">
+    <meta property="og:url" content="https://fbdownload.example.com">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Facebook Video Downloader">
+    <meta name="twitter:description" content="Download Facebook videos in seconds">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%23000' width='180' height='180'/%3E%3Ctext x='90' y='95' dominant-baseline='middle' text-anchor='middle' font-size='120' font-weight='bold' fill='%23fff' font-family='system-ui'%3E▶%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect fill='%23000' width='180' height='180' rx='40'/%3E%3Ctext x='90' y='95' dominant-baseline='middle' text-anchor='middle' font-size='120' font-weight='bold' fill='%23fff' font-family='system-ui'%3E▶%3C/text%3E%3C/svg%3E">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    
+    <title>Facebook Video Downloader - Fast & Simple</title>
+</head>
+<body>
+    <!-- Progressive Web App Shell -->
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-group">
+                    <span class="logo">▶</span>
+                    <h1>Facebook Video Downloader</h1>
+                </div>
+                <button id="themeToggle" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+                    <span class="theme-icon">☀️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="videoUrl" class="input-label">Paste Facebook Video URL</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="url" 
+                            id="videoUrl" 
+                            class="input-field" 
+                            placeholder="https://www.facebook.com/..."
+                            aria-label="Facebook video URL"
+                            autocomplete="off"
+                        >
+                        <button id="pasteBtn" class="paste-btn" title="Paste from clipboard" aria-label="Paste from clipboard">
+                            📋
+                        </button>
+                    </div>
+                    <small class="input-hint">Works with public Facebook videos and Reels</small>
+                </div>
+
+                <button id="downloadBtn" class="download-btn" aria-label="Download video">
+                    <span class="btn-text">Download</span>
+                    <span class="btn-icon">↓</span>
+                </button>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Processing video...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error" class="error hidden" role="alert">
+                <span class="error-icon">⚠️</span>
+                <div class="error-content">
+                    <strong>Error</strong>
+                    <p id="errorMessage"></p>
+                </div>
+                <button class="error-close" aria-label="Close error">&times;</button>
+            </div>
+
+            <!-- Result Section -->
+            <section id="result" class="result hidden">
+                <!-- Thumbnail Preview -->
+                <div id="previewSection" class="preview-section">
+                    <div class="thumbnail-wrapper">
+                        <img id="thumbnail" src="" alt="Video thumbnail" class="thumbnail">
+                        <button class="play-overlay" aria-label="Play video">
+                            <span>▶</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Info -->
+                <div class="video-info">
+                    <h2 id="videoTitle" class="video-title"></h2>
+                </div>
+
+                <!-- Download Links -->
+                <div class="downloads-section">
+                    <h3 class="downloads-title">Download Options</h3>
+                    <div id="downloadsList" class="downloads-list">
+                        <!-- Generated dynamically -->
+                    </div>
+                </div>
+
+                <!-- Clear Button -->
+                <button id="clearBtn" class="clear-btn">
+                    <span>Clear</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- Install PWA Prompt -->
+        <div id="installPrompt" class="install-prompt hidden">
+            <div class="install-content">
+                <span class="install-icon">⬇️</span>
+                <div class="install-text">
+                    <p class="install-title">Install App</p>
+                    <p class="install-desc">Add to home screen for quick access</p>
+                </div>
+                <div class="install-buttons">
+                    <button id="installBtn" class="install-yes">Install</button>
+                    <button id="installClose" class="install-no">Later</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Facebook Video Downloader. No affiliation with Facebook/Meta.</p>
+            <p class="footer-note">Always respect copyright and download only videos you have permission to use.</p>
+        </footer>
+    </div>
+
+    <!-- Service Worker Registration & Scripts -->
+    <script src="script.js" defer></script>
+    <script>
+        // Register service worker for offline support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

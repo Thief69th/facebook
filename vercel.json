@@ -1,0 +1,55 @@
+{
+  "name": "facebook-video-downloader",
+  "version": 2,
+  "public": false,
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
+  "env": [
+    "PORT",
+    "NODE_ENV",
+    "ALLOWED_ORIGINS"
+  ],
+  "functions": {
+    "api/download.js": {
+      "maxDuration": 30,
+      "memory": 1024
+    }
+  },
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}

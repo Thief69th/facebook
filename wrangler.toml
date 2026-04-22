@@ -1,0 +1,49 @@
+name = "facebook-video-downloader"
+main = "src/index.js"
+compatibility_date = "2024-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+[env.production]
+name = "facebook-video-downloader-prod"
+route = "https://yourdomain.com/*"
+zone_id = "your_zone_id"
+
+[env.staging]
+name = "facebook-video-downloader-staging"
+route = "https://staging.yourdomain.com/*"
+
+[build]
+command = "npm run build"
+cwd = "./"
+watch_paths = ["src/**/*.js"]
+
+[[build.upload_rules]]
+globs = ["**/*.js"]
+fallthrough = true
+
+[[build.upload_rules]]
+globs = ["**/*.wasm"]
+type = "CompiledContentType"
+
+[triggers.crons]
+crons = ["0 */6 * * *"]
+
+[[kv_namespaces]]
+binding = "CACHE_KV"
+id = "your_namespace_id"
+
+[[analytics_engine_binding]]
+binding = "ANALYTICS"
+
+[observability]
+enabled = true
+
+[env.production.vars]
+ENVIRONMENT = "production"
+API_TIMEOUT = "30000"
+MAX_REQUESTS_PER_MINUTE = "10"
+
+[env.production.routes]
+pattern = "yourdomain.com/*"
+zone_name = "yourdomain.com"
+custom_domain = true
